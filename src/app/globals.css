@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  /* Font Families mapped to variables loaded in layout.tsx */
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-playfair), serif;
+
+  /* Custom Colors (60-30-10 Palette) */
+  /* Dominant (60%) - Fundo / Espaço Limpo */
+  --color-theme-bg: #FAFAFA;
+  --color-theme-bg-soft: #FFF5F7;
+
+  /* Structural (30%) - Texto e Bordas */
+  --color-theme-text: #4A373B;
+  --color-theme-muted: #D4B2B8;
+  --color-theme-border: #E8D5D8;
+
+  /* Accent (10%) - Pontos de Conversão / CTAs */
+  --color-theme-accent: #E0115F;
+  --color-theme-accent-hover: #FF2E93;
+
+  /* Sombras Neumórficas */
+  --shadow-neumorphic-out: 8px 8px 16px #E3D2D5, -8px -8px 16px #FFFFFF;
+  --shadow-neumorphic-in: inset 8px 8px 16px #E3D2D5, inset -8px -8px 16px #FFFFFF;
+  --shadow-neumorphic-out-sm: 4px 4px 8px #E3D2D5, -4px -4px 8px #FFFFFF;
+  --shadow-neumorphic-in-sm: inset 4px 4px 8px #E3D2D5, inset -4px -4px 8px #FFFFFF;
+}
+
+/* Estilos Globais e Utilitários Customizados */
+@layer utilities {
+  /* Efeito de Vidro (Glassmorphism) */
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-morphism-pink {
+    background: rgba(255, 245, 247, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(224, 17, 95, 0.15);
+  }
+
+  /* Microinteração de Hover Neumórfico */
+  .neumorphic-button-hover {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .neumorphic-button-hover:hover {
+    box-shadow: var(--shadow-neumorphic-in);
+    transform: translateY(1px);
+  }
+
+  /* Efeito de Gradiente Animado Suave para o Fundo Líquido */
+  .bg-gradient-liquid {
+    background: linear-gradient(-45deg, #FFF5F7, #FAFAFA, #FFF0F2, #FAFAFA);
+    background-size: 400% 400%;
+    animation: liquidGradient 15s ease infinite;
+  }
+}
+
+@keyframes liquidGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Reset Global e Estilos Base */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #FAFAFA;
+  color: #4A373B;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Customização da Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4B2B8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4A373B;
+}
